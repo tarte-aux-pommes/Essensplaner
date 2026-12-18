@@ -6,22 +6,22 @@ Stand: 18.12.2026. Format wie in PLANUNG.md (Abschnitt 10). Jedes Rezept hat ein
 
 Name: Randen-Kartoffel-Gratin
 Zutaten: Linsenklösse oder Eier, Kartoffeln, Randen / Rote Bete (Hauptmenge), Sojasahne
-Notiz: Rezept von Stephanie
+Notiz: selbst hinzugefügt
 Kosten: ca. 1.80 € (Schätzung)
 
 Name: Hähnchenschnitzel mit Kartoffeln und grünen Bohnen
 Zutaten: Hähnchenschnitzel, Kartoffeln, grüne Bohnen (Hauptmenge)
-Notiz: Rezept von Stephanie
+Notiz: selbst hinzugefügt
 Kosten: ca. 2.50 € (Schätzung)
 
 Name: Kartoffelpuffer mit Lachs
 Zutaten: Lachs, Kartoffeln, grüne Bohnen oder grüner Salat (Hauptmenge)
-Notiz: Rezept von Stephanie
+Notiz: selbst hinzugefügt
 Kosten: ca. 3.00 € (Schätzung)
 
 Name: Quinoa mit Mittelmeergemüse und Tofu
 Zutaten: Tofu oder Sardinen (Dose), Quinoa, Paprika (Hauptmenge), Aubergine (Hauptmenge), Zucchini (Hauptmenge)
-Notiz: Rezept von Stephanie; Gemüse austauschbar; im Winter teurer als im Sommer
+Notiz: selbst hinzugefügt; Gemüse austauschbar; im Winter teurer als im Sommer
 Kosten: ca. 2.80 € (Schätzung)
 
 Name: Bratkartoffeln mit Spiegelei

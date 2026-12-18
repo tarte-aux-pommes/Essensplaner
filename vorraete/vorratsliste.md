@@ -1,6 +1,6 @@
 # Vorratsliste
 
-Stand: 18.12.2026. Das hat Stephanie normalerweise zu Hause. Kategorien wie in PLANUNG.md (Abschnitt 6). Status in Version 1: nur „da / nicht da“.
+Stand: 18.12.2026. Das ist normalerweise zu Hause vorrätig. Kategorien wie in PLANUNG.md (Abschnitt 6). Status in Version 1: nur „da / nicht da“.
 
 ## Protein
 - Eier
