@@ -23,19 +23,12 @@
   <!-- h2 = Zwischenüberschrift -->
   <h2>Diese Gerichte kannst du aus deinen aktuellen Vorräten kochen:</h2>
 
-  <!-- p = Absatz (paragraph) -->
-  <p>Im Moment leider keines.</p>
+  <!-- ol = nummerierte Liste (ordered list). Sie ist leer:
+       start.js füllt sie beim Öffnen der Seite mit li-Einträgen. -->
+  <ol id="kochbar"></ol>
 
   <h2>Und für diese Gerichte fehlt nur eine einzige Zutat:</h2>
-
-  <!-- ol = nummerierte Liste (ordered list), li = ein Eintrag (list item) -->
-  <ol>
-    <li>Pasta mit Thon oder Sardinen (es fehlt: Brokkoli)</li>
-  </ol>
-
-  <!-- Hinweis: Diese Listen sind vorerst von Hand geschrieben.
-       In Schritt 8 rechnet die App sie selbst aus deinen Vorräten aus. -->
-  <p><small>Stand: 19.12.2026, noch von Hand eingetragen.</small></p>
+  <ol id="fast-kochbar"></ol>
 
   <!-- Die Leiste unten. "a" ist ein Link, "href" sagt, wohin er führt. -->
   <nav class="leiste">
@@ -43,6 +36,10 @@
     <a href="vorraete.html"><span>🥫</span>Vorräte</a>
     <a href="rezepte.html"><span>📖</span>Rezepte</a>
   </nav>
+
+  <!-- Erst die Daten laden, dann das Programm der Startseite -->
+  <script src="daten.js"></script>
+  <script src="start.js"></script>
 
 </body>
 </html>
