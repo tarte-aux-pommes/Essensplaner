@@ -21,7 +21,9 @@ function zeigeListe(suchtext) {
 
     // Zwischenüberschrift
     const ueberschrift = document.createElement("h2");
-    ueberschrift.textContent = kategorie;
+    // Intern heisst die Kategorie weiter "Gemüse" (so ist sie auch gespeichert),
+    // angezeigt wird aber "Gemüse und Obst".
+    ueberschrift.textContent = kategorie === "Gemüse" ? "Gemüse und Obst" : kategorie;
     kasten.appendChild(ueberschrift);
 
     // Für jede passende Zutat eine Zeile mit Kästchen zum Abhaken
