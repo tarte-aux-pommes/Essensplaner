@@ -40,3 +40,27 @@ body {
   color: #2e7d32; /* grün */
   font-weight: bold;
 }
+
+/* Das Suchfeld auf der Vorräte-Seite */
+.suchfeld {
+  width: 100%;
+  box-sizing: border-box; /* Breite inklusive Rand, damit es nicht übersteht */
+  font-size: 17px;        /* ab 16px zoomt das iPhone beim Tippen nicht hinein */
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 10px;    /* runde Ecken */
+}
+
+/* Eine Zeile mit Kästchen zum Abhaken */
+.zutat {
+  display: block;   /* jede Zutat auf eine eigene Zeile */
+  padding: 8px 0;   /* genug Platz zum Antippen mit dem Finger */
+  font-size: 17px;
+  border-bottom: 1px solid #eee;
+}
+
+.zutat input {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+}
