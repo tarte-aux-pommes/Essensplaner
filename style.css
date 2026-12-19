@@ -64,3 +64,38 @@ body {
   height: 20px;
   vertical-align: middle;
 }
+
+/* Formular für eigene Zutaten */
+.neu-formular {
+  display: flex;     /* Feld, Auswahl und Knopf nebeneinander ... */
+  flex-wrap: wrap;   /* ... und umbrechen, wenn es zu eng wird */
+  gap: 8px;
+}
+
+.neu-formular input,
+.neu-formular select,
+.neu-formular button {
+  font-size: 17px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+}
+
+.neu-formular input {
+  flex: 1 1 100%; /* das Namensfeld bekommt eine ganze Zeile */
+}
+
+.neu-formular button {
+  background: #2e7d32; /* grün wie die Leiste */
+  color: white;
+  border: none;
+}
+
+/* Das ✕ bei eigenen Zutaten, ganz rechts in der Zeile */
+.loeschen {
+  float: right;
+  background: none;
+  border: none;
+  color: #c62828; /* rot */
+  font-size: 17px;
+}

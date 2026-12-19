@@ -100,6 +100,27 @@ function speichereVorrat(liste) {
 // Die Namen aller Zutaten, die gerade da sind.
 let vorrat = ladeVorrat();
 
+// Deine eigenen Zutaten werden extra gespeichert, nach demselben Prinzip.
+const eigeneSpeicherName = "essensplaner-eigene-zutaten";
+
+function ladeEigene() {
+  const gespeichert = localStorage.getItem(eigeneSpeicherName);
+  if (gespeichert === null) return []; // noch keine: leere Liste
+  return JSON.parse(gespeichert);
+}
+
+function speichereEigene() {
+  localStorage.setItem(eigeneSpeicherName, JSON.stringify(eigene));
+}
+
+let eigene = ladeEigene();
+
+// Alle Zutaten zusammen: die festen aus Abschnitt 1 plus deine eigenen.
+// Die drei Punkte "..." packen die Einträge beider Listen in eine neue Liste.
+function alleZutaten() {
+  return [...zutaten, ...eigene];
+}
+
 // ---------------------------------------------------------------
 // 3. DIE LISTE AUF DER SEITE ANZEIGEN
 // Diese Funktion baut die Liste neu auf. "suchtext" ist das, was im Suchfeld steht.
@@ -113,7 +134,7 @@ function zeigeListe(suchtext) {
   // Für jede Kategorie ...
   for (const kategorie of kategorien) {
     // ... die Zutaten heraussuchen, die zur Kategorie und zur Suche passen.
-    const passende = zutaten.filter(
+    const passende = alleZutaten().filter(
       (z) => z.kategorie === kategorie && z.name.toLowerCase().includes(suche)
     );
     if (passende.length === 0) continue; // nichts gefunden: Kategorie überspringen
@@ -144,6 +165,23 @@ function zeigeListe(suchtext) {
 
       zeile.appendChild(kaestchen);
       zeile.appendChild(document.createTextNode(" " + zutat.name));
+
+      // Eigene Zutaten bekommen ein ✕ zum Löschen (z. B. bei einem Tippfehler).
+      if (eigene.includes(zutat)) {
+        const loeschen = document.createElement("button");
+        loeschen.textContent = "✕";
+        loeschen.className = "loeschen";
+        loeschen.addEventListener("click", (ereignis) => {
+          ereignis.preventDefault(); // sonst würde der Tipp auch das Kästchen umschalten
+          eigene = eigene.filter((z) => z !== zutat);
+          vorrat = vorrat.filter((n) => n !== zutat.name);
+          speichereEigene();
+          speichereVorrat(vorrat);
+          zeigeListe(suchfeld.value);
+        });
+        zeile.appendChild(loeschen);
+      }
+
       kasten.appendChild(zeile);
     }
   }
@@ -159,6 +197,35 @@ function zeigeListe(suchtext) {
 // ---------------------------------------------------------------
 const suchfeld = document.getElementById("suche");
 suchfeld.addEventListener("input", () => zeigeListe(suchfeld.value));
+
+// ---------------------------------------------------------------
+// 5. EIGENE ZUTAT HINZUFÜGEN
+// "submit" passiert, wenn du auf "Hinzufügen" tippst (oder Enter drückst).
+// ---------------------------------------------------------------
+const formular = document.getElementById("neu-formular");
+formular.addEventListener("submit", (ereignis) => {
+  ereignis.preventDefault(); // Formulare laden sonst die Seite neu
+
+  const nameFeld = document.getElementById("neu-name");
+  const name = nameFeld.value.trim();
+  const kategorie = document.getElementById("neu-kategorie").value;
+
+  // Gibt es die Zutat schon? (Gross-/Kleinschreibung egal)
+  const schonDa = alleZutaten().some((z) => z.name.toLowerCase() === name.toLowerCase());
+  if (name === "" || schonDa) {
+    alert(name === "" ? "Bitte einen Namen eingeben." : name + " steht schon in der Liste.");
+    return; // hier aufhören
+  }
+
+  eigene.push({ name: name, kategorie: kategorie });
+  vorrat.push(name); // Was du neu einträgst, hast du vermutlich gerade da.
+  speichereEigene();
+  speichereVorrat(vorrat);
+
+  nameFeld.value = "";  // Feld leeren für die nächste Zutat
+  suchfeld.value = "";  // Suche zurücksetzen, damit die neue Zutat sichtbar ist
+  zeigeListe("");
+});
 
 // Beim Öffnen der Seite einmal die ganze Liste zeigen.
 zeigeListe("");

@@ -19,6 +19,20 @@
        Über die id "liste" findet das Programm ihn wieder. -->
   <div id="liste"></div>
 
+  <!-- form = Formular: hier trägst du eine neue Zutat ein -->
+  <h2>Eigene Zutat hinzufügen</h2>
+  <form id="neu-formular" class="neu-formular">
+    <input id="neu-name" type="text" placeholder="Name, z. B. Feta" required>
+    <!-- select = Auswahlliste -->
+    <select id="neu-kategorie">
+      <option>Protein</option>
+      <option>Sättigungsbeilage</option>
+      <option>Gemüse</option>
+      <option>Sonstiges</option>
+    </select>
+    <button type="submit">Hinzufügen</button>
+  </form>
+
   <p><small>Öl, Salz, Pfeffer, Bouillon und Gewürze sind immer da und stehen nicht in der Liste.</small></p>
 
   <!-- Die Leiste unten. "a" ist ein Link, "href" sagt, wohin er führt. -->
