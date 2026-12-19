@@ -1,0 +1,42 @@
+/* style.css: das Aussehen der App. Alle Seiten benutzen diese eine Datei. */
+
+/* "body" = die ganze Seite */
+body {
+  font-family: -apple-system, sans-serif; /* die Schrift des iPhones */
+  margin: 0;
+  padding: 16px 16px 90px; /* unten Platz lassen, damit die Leiste nichts verdeckt */
+}
+
+/* Die Leiste unten (nav = Navigation) */
+.leiste {
+  position: fixed;   /* bleibt stehen, auch wenn man scrollt */
+  bottom: 0;         /* klebt am unteren Rand */
+  left: 0;
+  right: 0;
+  display: flex;     /* Knöpfe nebeneinander */
+  background: #f4f4f4;
+  border-top: 1px solid #ccc;
+  padding-bottom: env(safe-area-inset-bottom); /* Abstand zum Wisch-Balken des iPhones */
+}
+
+/* Jeder Knopf in der Leiste */
+.leiste a {
+  flex: 1;               /* alle Knöpfe gleich breit */
+  text-align: center;
+  padding: 8px 0;
+  color: #666;
+  text-decoration: none; /* keine Unterstreichung wie bei normalen Links */
+  font-size: 13px;
+}
+
+/* Das Symbol im Knopf etwas grösser */
+.leiste a span {
+  display: block;
+  font-size: 24px;
+}
+
+/* Der Knopf der Seite, auf der man gerade ist */
+.leiste a.aktiv {
+  color: #2e7d32; /* grün */
+  font-weight: bold;
+}
