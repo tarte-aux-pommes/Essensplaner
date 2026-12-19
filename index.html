@@ -10,6 +10,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Der Titel steht oben im Browser-Tab und unter dem Symbol auf dem Home-Bildschirm -->
   <title>Essensplaner</title>
+  <!-- Hier holt sich die Seite ihr Aussehen aus style.css -->
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <!-- Der "body" ist alles, was man auf der Seite sieht. -->
@@ -34,6 +36,13 @@
   <!-- Hinweis: Diese Listen sind vorerst von Hand geschrieben.
        In Schritt 8 rechnet die App sie selbst aus deinen Vorräten aus. -->
   <p><small>Stand: 19.12.2026, noch von Hand eingetragen.</small></p>
+
+  <!-- Die Leiste unten. "a" ist ein Link, "href" sagt, wohin er führt. -->
+  <nav class="leiste">
+    <a href="index.html" class="aktiv"><span>🏠</span>Start</a>
+    <a href="vorraete.html"><span>🥫</span>Vorräte</a>
+    <a href="rezepte.html"><span>📖</span>Rezepte</a>
+  </nav>
 
 </body>
 </html>
