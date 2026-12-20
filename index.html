@@ -11,7 +11,10 @@
   <!-- Der Titel steht oben im Browser-Tab und unter dem Symbol auf dem Home-Bildschirm -->
   <title>Essensplaner</title>
   <!-- Hier holt sich die Seite ihr Aussehen aus style.css -->
-  <link rel="stylesheet" href="style.css">
+  <!-- "?v=9" ist eine Versionsnummer. Bei jeder Änderung zählen wir sie hoch.
+       Dann hält das iPhone die Datei für neu und holt sie frisch,
+       statt eine alte Kopie aus dem Zwischenspeicher zu nehmen. -->
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 
 <!-- Der "body" ist alles, was man auf der Seite sieht. -->
@@ -40,8 +43,8 @@
   </nav>
 
   <!-- Erst die Daten laden, dann das Programm der Startseite -->
-  <script src="daten.js"></script>
-  <script src="start.js"></script>
+  <script src="daten.js?v=9"></script>
+  <script src="start.js?v=9"></script>
 
 </body>
 </html>

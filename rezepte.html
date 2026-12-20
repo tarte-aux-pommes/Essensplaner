@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rezepte – Essensplaner</title>
   <!-- Hier holt sich die Seite ihr Aussehen aus style.css -->
-  <link rel="stylesheet" href="style.css">
+  <!-- "?v=9" ist eine Versionsnummer. Bei jeder Änderung zählen wir sie hoch.
+       Dann hält das iPhone die Datei für neu und holt sie frisch,
+       statt eine alte Kopie aus dem Zwischenspeicher zu nehmen. -->
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
@@ -55,8 +58,8 @@
     <a href="rezepte.html" class="aktiv"><span>📖</span>Rezepte</a>
   </nav>
 
-  <script src="daten.js"></script>
-  <script src="rezepte.js"></script>
+  <script src="daten.js?v=9"></script>
+  <script src="rezepte.js?v=9"></script>
 
 </body>
 </html>
