@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rezepte – Essensplaner</title>
   <!-- Hier holt sich die Seite ihr Aussehen aus style.css -->
-  <!-- "?v=9" ist eine Versionsnummer. Bei jeder Änderung zählen wir sie hoch.
+  <!-- "?v=10" ist eine Versionsnummer. Bei jeder Änderung zählen wir sie hoch.
        Dann hält das iPhone die Datei für neu und holt sie frisch,
        statt eine alte Kopie aus dem Zwischenspeicher zu nehmen. -->
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 
@@ -17,7 +17,7 @@
   <!-- details = ein Bereich, der sich per Antippen auf- und zuklappen lässt.
        summary = die Zeile, die man immer sieht. -->
   <details id="neu-bereich" class="neu-rezept">
-    <summary>➕ Neues Rezept</summary>
+    <summary id="formular-titel">➕ Neues Rezept</summary>
 
     <form id="rezept-formular">
       <label>Name<br>
@@ -40,7 +40,9 @@
         <input id="rezept-notiz" type="text" placeholder="z. B. schnell">
       </label>
 
-      <button type="submit">Rezept speichern</button>
+      <button id="speichern-knopf" type="submit">Rezept speichern</button>
+      <!-- Nur beim Bearbeiten sichtbar ("hidden" = versteckt) -->
+      <button id="abbrechen-knopf" type="button" hidden>Abbrechen</button>
     </form>
   </details>
 
@@ -58,8 +60,8 @@
     <a href="rezepte.html" class="aktiv"><span>📖</span>Rezepte</a>
   </nav>
 
-  <script src="daten.js?v=9"></script>
-  <script src="rezepte.js?v=9"></script>
+  <script src="daten.js?v=10"></script>
+  <script src="rezepte.js?v=10"></script>
 
 </body>
 </html>

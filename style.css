@@ -170,3 +170,17 @@ body {
   font-size: 15px;
   padding: 0;
 }
+
+.rezept-bearbeiten {
+  background: none;
+  border: none;
+  color: #2e7d32; /* grün */
+  font-size: 15px;
+  padding: 0;
+  margin-right: 16px;
+}
+
+/* Abbrechen grau statt grün */
+.neu-rezept button#abbrechen-knopf {
+  background: #999;
+}

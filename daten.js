@@ -200,7 +200,9 @@ function speichereListe(speicher, liste) {
 let eigeneRezepte = ladeListe(eigeneRezepteSpeicher);
 let geloeschteRezepte = ladeListe(geloeschteRezepteSpeicher);
 
-// Alle Rezepte, die gerade gelten: feste plus eigene, ohne die gelöschten.
+// Alle Rezepte, die gerade gelten: die festen (ohne die gelöschten) plus deine eigenen.
+// Ein bearbeitetes festes Rezept gilt als gelöscht und kommt als eigenes neu dazu.
 function alleRezepte() {
-  return [...rezepte, ...eigeneRezepte].filter((r) => !geloeschteRezepte.includes(r.name));
+  const festeUebrig = rezepte.filter((r) => !geloeschteRezepte.includes(r.name));
+  return [...festeUebrig, ...eigeneRezepte];
 }
