@@ -27,7 +27,7 @@ function fehlendeZutaten(rezept) {
 const kochbar = [];
 const fastKochbar = [];
 
-for (const rezept of rezepte) {
+for (const rezept of alleRezepte()) {
   const fehlt = fehlendeZutaten(rezept);
   if (fehlt.length === 0) {
     kochbar.push(rezept.name);

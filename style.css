@@ -99,3 +99,74 @@ body {
   color: #c62828; /* rot */
   font-size: 17px;
 }
+
+/* Rezepte-Seite: der aufklappbare Bereich "Neues Rezept" */
+.neu-rezept {
+  background: #f4f4f4;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 12px;
+}
+
+.neu-rezept summary {
+  font-size: 17px;
+  font-weight: bold;
+  color: #2e7d32;
+}
+
+.neu-rezept label {
+  display: block;
+  margin-top: 10px;
+}
+
+.neu-rezept input,
+.neu-rezept button {
+  font-size: 17px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+.neu-rezept input {
+  width: 100%;
+}
+
+.neu-rezept button {
+  margin-top: 8px;
+  background: #2e7d32;
+  color: white;
+  border: none;
+}
+
+/* Das ✕ bei gewählten Zutaten nicht grün einfärben */
+.neu-rezept button.loeschen {
+  background: none;
+  color: #c62828;
+  margin: 0;
+  padding: 0 4px;
+  float: none;
+}
+
+/* Ein Rezept in der Liste */
+.rezept {
+  border-bottom: 1px solid #eee;
+  padding-bottom: 8px;
+}
+
+.rezept h2 {
+  font-size: 19px;
+  margin-bottom: 4px;
+}
+
+.rezept p {
+  margin: 4px 0;
+}
+
+.rezept-loeschen {
+  background: none;
+  border: none;
+  color: #c62828;
+  font-size: 15px;
+  padding: 0;
+}
