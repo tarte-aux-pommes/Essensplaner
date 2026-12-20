@@ -28,6 +28,13 @@ function zeigeRezepte() {
     if (rezept.kosten) absatz.textContent += " · " + rezept.kosten;
     karte.appendChild(absatz);
 
+    // Knopf zum Bearbeiten
+    const bearbeiten = document.createElement("button");
+    bearbeiten.className = "rezept-bearbeiten";
+    bearbeiten.textContent = "Bearbeiten";
+    bearbeiten.addEventListener("click", () => starteBearbeiten(rezept));
+    karte.appendChild(bearbeiten);
+
     // Knopf zum Löschen
     const loeschen = document.createElement("button");
     loeschen.className = "rezept-loeschen";
@@ -45,7 +52,12 @@ function zeigeRezepte() {
 function loescheRezept(rezept) {
   // confirm zeigt eine Frage mit "Abbrechen" und "OK".
   if (!confirm("„" + rezept.name + "“ wirklich löschen?")) return;
+  entferneRezept(rezept);
+  zeigeRezepte();
+}
 
+// Nimmt ein Rezept aus der Liste (wird beim Löschen und beim Bearbeiten gebraucht).
+function entferneRezept(rezept) {
   if (eigeneRezepte.includes(rezept)) {
     // Eigenes Rezept: ganz aus der Liste entfernen
     eigeneRezepte = eigeneRezepte.filter((r) => r !== rezept);
@@ -55,7 +67,6 @@ function loescheRezept(rezept) {
     geloeschteRezepte.push(rezept.name);
     speichereListe(geloeschteRezepteSpeicher, geloeschteRezepte);
   }
-  zeigeRezepte();
 }
 
 // ---------------------------------------------------------------
@@ -132,7 +143,45 @@ document.getElementById("zutat-eingabe").addEventListener("keydown", (ereignis) 
 });
 
 // ---------------------------------------------------------------
-// 4. NEUES REZEPT SPEICHERN
+// 4. EIN REZEPT BEARBEITEN
+// Das Formular wird mit dem Rezept vorausgefüllt. Beim Speichern ersetzt
+// die neue Fassung die alte.
+// ---------------------------------------------------------------
+
+// Das Rezept, das gerade bearbeitet wird. null heisst "keins", also neues Rezept.
+let bearbeitetesRezept = null;
+
+function starteBearbeiten(rezept) {
+  bearbeitetesRezept = rezept;
+  document.getElementById("rezept-name").value = rezept.name;
+  document.getElementById("rezept-notiz").value = rezept.notiz || "";
+  // Eine Kopie der Zutatenliste, damit die alte erst beim Speichern ersetzt wird
+  neueZutaten = rezept.zutaten.map((m) => [...m]);
+  zeigeGewaehlte();
+
+  document.getElementById("formular-titel").textContent = "✏️ Rezept bearbeiten";
+  document.getElementById("speichern-knopf").textContent = "Änderungen speichern";
+  document.getElementById("abbrechen-knopf").hidden = false;
+  document.getElementById("neu-bereich").open = true;
+  window.scrollTo(0, 0); // nach oben zum Formular
+}
+
+// Formular leeren und wieder auf "Neues Rezept" stellen
+function formularZuruecksetzen() {
+  document.getElementById("rezept-formular").reset();
+  neueZutaten = [];
+  zeigeGewaehlte();
+  bearbeitetesRezept = null;
+  document.getElementById("formular-titel").textContent = "➕ Neues Rezept";
+  document.getElementById("speichern-knopf").textContent = "Rezept speichern";
+  document.getElementById("abbrechen-knopf").hidden = true;
+  document.getElementById("neu-bereich").open = false;
+}
+
+document.getElementById("abbrechen-knopf").addEventListener("click", formularZuruecksetzen);
+
+// ---------------------------------------------------------------
+// 5. REZEPT SPEICHERN (neu oder bearbeitet)
 // ---------------------------------------------------------------
 document.getElementById("rezept-formular").addEventListener("submit", (ereignis) => {
   ereignis.preventDefault();
@@ -140,14 +189,17 @@ document.getElementById("rezept-formular").addEventListener("submit", (ereignis)
   const name = document.getElementById("rezept-name").value.trim();
   const notiz = document.getElementById("rezept-notiz").value.trim();
 
-  // Prüfen, ob alles da ist
-  const alleNamen = [...rezepte, ...eigeneRezepte].map((r) => r.name.toLowerCase());
+  // Namen der anderen Rezepte (das gerade bearbeitete zählt nicht mit)
+  const andereNamen = alleRezepte()
+    .filter((r) => r !== bearbeitetesRezept)
+    .map((r) => r.name.toLowerCase());
+
   if (name === "") {
     alert("Bitte gib dem Rezept einen Namen.");
     return;
   }
-  if (alleNamen.includes(name.toLowerCase())) {
-    alert("Ein Rezept mit dem Namen „" + name + "“ gibt es schon (vielleicht gelöscht).");
+  if (andereNamen.includes(name.toLowerCase())) {
+    alert("Ein Rezept mit dem Namen „" + name + "“ gibt es schon.");
     return;
   }
   if (neueZutaten.length === 0) {
@@ -158,14 +210,23 @@ document.getElementById("rezept-formular").addEventListener("submit", (ereignis)
   const neuesRezept = { name: name, zutaten: neueZutaten };
   if (notiz !== "") neuesRezept.notiz = notiz;
 
-  eigeneRezepte.push(neuesRezept);
+  if (bearbeitetesRezept !== null) {
+    // Die Kosten-Schätzung vom alten Rezept übernehmen
+    if (bearbeitetesRezept.kosten) neuesRezept.kosten = bearbeitetesRezept.kosten;
+    // Altes Rezept entfernen, neue Fassung an derselben Stelle einsetzen
+    const stelle = eigeneRezepte.indexOf(bearbeitetesRezept);
+    entferneRezept(bearbeitetesRezept);
+    if (stelle >= 0) {
+      eigeneRezepte.splice(stelle, 0, neuesRezept); // splice = an Stelle einfügen
+    } else {
+      eigeneRezepte.push(neuesRezept);
+    }
+  } else {
+    eigeneRezepte.push(neuesRezept);
+  }
   speichereListe(eigeneRezepteSpeicher, eigeneRezepte);
 
-  // Formular leeren und zuklappen
-  ereignis.target.reset();
-  neueZutaten = [];
-  zeigeGewaehlte();
-  document.getElementById("neu-bereich").open = false;
+  formularZuruecksetzen();
   zeigeRezepte();
 });
 
