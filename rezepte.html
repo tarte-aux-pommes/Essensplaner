@@ -10,61 +10,41 @@
 <body>
 
   <h1>Rezepte</h1>
-  <p>Deine 18 Rezepte. Kosten pro Portion sind grobe Schätzungen.</p>
 
-  <h2>Randen-Kartoffel-Gratin</h2>
-  <p>Zutaten: Linsenklösse oder Eier, Kartoffeln, Randen / Rote Bete (Hauptmenge), Sojasahne<br>Kosten: ca. 1.80 € (Schätzung)</p>
+  <!-- details = ein Bereich, der sich per Antippen auf- und zuklappen lässt.
+       summary = die Zeile, die man immer sieht. -->
+  <details id="neu-bereich" class="neu-rezept">
+    <summary>➕ Neues Rezept</summary>
 
-  <h2>Hähnchenschnitzel mit Kartoffeln und grünen Bohnen</h2>
-  <p>Zutaten: Hähnchenschnitzel, Kartoffeln, grüne Bohnen (Hauptmenge)<br>Kosten: ca. 2.50 € (Schätzung)</p>
+    <form id="rezept-formular">
+      <label>Name<br>
+        <input id="rezept-name" type="text" placeholder="z. B. Gemüsesuppe">
+      </label>
 
-  <h2>Kartoffelpuffer mit Lachs</h2>
-  <p>Zutaten: Lachs, Kartoffeln, grüne Bohnen oder grüner Salat (Hauptmenge)<br>Kosten: ca. 3.00 € (Schätzung)</p>
+      <label>Zutat<br>
+        <!-- list="zutaten-vorschlaege" verbindet das Feld mit der Vorschlagsliste unten -->
+        <input id="zutat-eingabe" type="text" list="zutaten-vorschlaege"
+               placeholder="z. B. Karotten oder: Lachs oder Lachs TK">
+      </label>
+      <!-- datalist = Vorschläge, die beim Tippen erscheinen. JavaScript füllt sie. -->
+      <datalist id="zutaten-vorschlaege"></datalist>
+      <button id="zutat-dazu" type="button">Zutat dazu</button>
 
-  <h2>Quinoa mit Mittelmeergemüse und Tofu</h2>
-  <p>Zutaten: Tofu oder Sardinen (Dose), Quinoa, Paprika (Hauptmenge), Aubergine (Hauptmenge), Zucchini (Hauptmenge)<br>Kosten: ca. 2.80 € (Schätzung)</p>
+      <!-- Hier erscheinen die Zutaten, die du schon gewählt hast -->
+      <ul id="gewaehlte-zutaten"></ul>
 
-  <h2>Bratkartoffeln mit Spiegelei</h2>
-  <p>Zutaten: Kartoffeln, Speck oder Tofu, Eier, Zwiebeln (wenig), grüne Bohnen TK (Hauptmenge)<br>Kosten: ca. 1.80 € (Schätzung)</p>
+      <label>Notiz (freiwillig)<br>
+        <input id="rezept-notiz" type="text" placeholder="z. B. schnell">
+      </label>
 
-  <h2>Linsen-Dal mit Reis</h2>
-  <p>Zutaten: rote Linsen, Reis, Karotten (Hauptmenge), Spinat TK (Hauptmenge), Zwiebeln (wenig), Knoblauch (wenig)<br>Kosten: ca. 1.20 € (Schätzung)</p>
+      <button type="submit">Rezept speichern</button>
+    </form>
+  </details>
 
-  <h2>Chili sin oder con carne</h2>
-  <p>Zutaten: Kidneybohnen, Hackfleisch (optional), Reis, Peperoni (Hauptmenge), Dosentomaten (Hauptmenge), Zwiebeln (wenig)<br>Kosten: ca. 1.80 € (Schätzung, mit Fleisch)</p>
+  <p id="anzahl"></p>
 
-  <h2>Kichererbsen-Curry</h2>
-  <p>Zutaten: Kichererbsen (Dose), Reis, Blumenkohl (Hauptmenge), Spinat TK (Hauptmenge), Zwiebeln (wenig), Kokosmilch<br>Kosten: ca. 1.60 € (Schätzung)</p>
-
-  <h2>Linseneintopf</h2>
-  <p>Zutaten: braune Linsen, Würstchen (optional), Kartoffeln, Karotten (Hauptmenge), Lauch (Hauptmenge), Sellerie (wenig)<br>Kosten: ca. 1.50 € (Schätzung, mit Würstchen)</p>
-
-  <h2>Pasta mit Thon oder Sardinen</h2>
-  <p>Zutaten: Thon oder Sardinen (Dose), Teigwaren, Brokkoli (Hauptmenge), Dosentomaten (Hauptmenge)<br>Kosten: ca. 1.60 € (Schätzung)</p>
-
-  <h2>Tofu-Gemüsepfanne</h2>
-  <p>Zutaten: Tofu, Reis, Chinakohl (Hauptmenge), Karotten (Hauptmenge), Peperoni (Hauptmenge)<br>Kosten: ca. 1.80 € (Schätzung)</p>
-
-  <h2>Ofenkartoffeln mit Kräuterquark</h2>
-  <p>Zutaten: Magerquark (fromage blanc), Kartoffeln, Karotten (Hauptmenge), Randen (Hauptmenge), Kürbis (Hauptmenge)<br>Kosten: ca. 1.30 € (Schätzung)</p>
-
-  <h2>Erbsensuppe</h2>
-  <p>Zutaten: Spalterbsen (getrocknet), Speck (optional), Karotten (Hauptmenge), Lauch (Hauptmenge), Zwiebeln (wenig)<br>Zusatz: Brot<br>Kosten: ca. 0.80 € (Schätzung)</p>
-
-  <h2>Ofenlachs mit Kartoffeln</h2>
-  <p>Zutaten: Lachs TK, Kartoffeln, Brokkoli (Hauptmenge)<br>Kosten: ca. 3.00 € (Schätzung)</p>
-
-  <h2>Ghackets mit Hörnli</h2>
-  <p>Zutaten: Hackfleisch oder braune Linsen, Hörnli, Karotten (Hauptmenge), Zwiebeln (wenig)<br>Zusatz: Blattsalat<br>Kosten: ca. 2.20 € (Schätzung, mit Fleisch)</p>
-
-  <h2>Couscous mit Kichererbsen und Ofengemüse</h2>
-  <p>Zutaten: Kichererbsen (Dose), Couscous, Zucchetti (Hauptmenge), Peperoni (Hauptmenge), Zwiebeln (wenig)<br>Kosten: ca. 1.50 € (Schätzung)</p>
-
-  <h2>Polenta mit Linsen-Bolognese</h2>
-  <p>Zutaten: braune Linsen, Polenta, Dosentomaten (Hauptmenge), Karotten (Hauptmenge), Sellerie (wenig), Zwiebeln (wenig)<br>Kosten: ca. 1.20 € (Schätzung)</p>
-
-  <h2>Pouletschenkel aus dem Ofen</h2>
-  <p>Zutaten: Pouletschenkel, Kartoffeln, Karotten (Hauptmenge), Zwiebeln (Hauptmenge)<br>Kosten: ca. 2.20 € (Schätzung)</p>
+  <!-- Diesen leeren Kasten füllt rezepte.js mit allen Rezepten -->
+  <div id="rezept-liste"></div>
 
   <!-- Die Leiste unten. "a" ist ein Link, "href" sagt, wohin er führt.
        "./" heisst "die Startadresse dieses Ordners", also dieselbe Adresse,
@@ -74,6 +54,9 @@
     <a href="vorraete.html"><span>🥫</span>Vorräte</a>
     <a href="rezepte.html" class="aktiv"><span>📖</span>Rezepte</a>
   </nav>
+
+  <script src="daten.js"></script>
+  <script src="rezepte.js"></script>
 
 </body>
 </html>

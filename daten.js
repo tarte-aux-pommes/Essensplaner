@@ -132,46 +132,75 @@ function alleZutaten() {
 // Optionale Zutaten (z. B. Hackfleisch im Chili) und Zusätze stehen nicht drin,
 // weil man das Gericht auch ohne sie kochen kann.
 // Die Namen müssen genau so geschrieben sein wie oben in der Zutatenliste.
+// kosten und notiz sind nur zum Anzeigen (Kosten = grobe Schätzung pro Portion).
 // ---------------------------------------------------------------
 const tofu = ["Tofu natur", "Tofu geräuchert"];
 const teigwaren = ["Spaghetti", "Spirellinudeln", "Hörnli"];
 const gruenBohnen = ["grüne Bohnen TK", "grüne Bohnen (Dose)"];
 
 const rezepte = [
-  { name: "Randen-Kartoffel-Gratin",
+  { name: "Randen-Kartoffel-Gratin", kosten: "ca. 1.80 €", 
     zutaten: [["Linsenklösse", "Eier"], ["Kartoffeln"], ["Randen"], ["Sojasahne"]] },
-  { name: "Hähnchenschnitzel mit Kartoffeln und grünen Bohnen",
+  { name: "Hähnchenschnitzel mit Kartoffeln und grünen Bohnen", kosten: "ca. 2.50 €", 
     zutaten: [["Hähnchenschnitzel"], ["Kartoffeln"], gruenBohnen] },
-  { name: "Kartoffelpuffer mit Lachs",
+  { name: "Kartoffelpuffer mit Lachs", kosten: "ca. 3.00 €", 
     zutaten: [["Lachs", "Lachs TK"], ["Kartoffeln"], [...gruenBohnen, "grüner Salat"]] },
-  { name: "Quinoa mit Mittelmeergemüse und Tofu",
+  { name: "Quinoa mit Mittelmeergemüse und Tofu", kosten: "ca. 2.80 €", notiz: "Gemüse austauschbar; im Winter teurer", 
     zutaten: [[...tofu, "Sardinen (Dose)"], ["Quinoa"], ["Paprika / Peperoni"], ["Aubergine"], ["Zucchini"]] },
-  { name: "Bratkartoffeln mit Spiegelei",
+  { name: "Bratkartoffeln mit Spiegelei", kosten: "ca. 1.80 €", notiz: "schnell", 
     zutaten: [["Kartoffeln"], ["Speck", ...tofu], ["Eier"], ["Zwiebeln"], gruenBohnen] },
-  { name: "Linsen-Dal mit Reis",
+  { name: "Linsen-Dal mit Reis", kosten: "ca. 1.20 €", notiz: "gut zum Vorkochen", 
     zutaten: [["rote Linsen"], ["Reis"], ["Karotten"], ["Spinat TK"], ["Zwiebeln"], ["Knoblauch"]] },
-  { name: "Chili sin oder con carne",
+  { name: "Chili sin oder con carne", kosten: "ca. 1.80 €", notiz: "Hackfleisch optional; gut zum Vorkochen", 
     zutaten: [["Kidneybohnen"], ["Reis"], ["Paprika / Peperoni"], ["Passata / Dosentomaten"], ["Zwiebeln"]] },
-  { name: "Kichererbsen-Curry",
+  { name: "Kichererbsen-Curry", kosten: "ca. 1.60 €", notiz: "gut zum Vorkochen", 
     zutaten: [["Kichererbsen (Dose)"], ["Reis"], ["Blumenkohl"], ["Spinat TK"], ["Zwiebeln"], ["Kokosmilch"]] },
-  { name: "Linseneintopf",
+  { name: "Linseneintopf", kosten: "ca. 1.50 €", notiz: "Würstchen optional; gut zum Vorkochen", 
     zutaten: [["braune Linsen"], ["Kartoffeln"], ["Karotten"], ["Lauch"], ["Sellerie"]] },
-  { name: "Pasta mit Thon oder Sardinen",
+  { name: "Pasta mit Thon oder Sardinen", kosten: "ca. 1.60 €", notiz: "schnell", 
     zutaten: [["Thon (Dose)", "Sardinen (Dose)"], teigwaren, ["Brokkoli"], ["Passata / Dosentomaten"]] },
-  { name: "Tofu-Gemüsepfanne",
+  { name: "Tofu-Gemüsepfanne", kosten: "ca. 1.80 €", notiz: "schnell", 
     zutaten: [tofu, ["Reis"], ["Chinakohl"], ["Karotten"], ["Paprika / Peperoni"]] },
-  { name: "Ofenkartoffeln mit Kräuterquark",
+  { name: "Ofenkartoffeln mit Kräuterquark", kosten: "ca. 1.30 €", notiz: "alles auf einem Blech", 
     zutaten: [["Magerquark"], ["Kartoffeln"], ["Karotten"], ["Randen"], ["Kürbis"]] },
-  { name: "Erbsensuppe",
+  { name: "Erbsensuppe", kosten: "ca. 0.80 €", notiz: "Speck optional, dazu Brot; gut zum Vorkochen", 
     zutaten: [["Spalterbsen"], ["Karotten"], ["Lauch"], ["Zwiebeln"]] },
-  { name: "Ofenlachs mit Kartoffeln",
+  { name: "Ofenlachs mit Kartoffeln", kosten: "ca. 3.00 €", 
     zutaten: [["Lachs TK", "Lachs"], ["Kartoffeln"], ["Brokkoli"]] },
-  { name: "Ghackets mit Hörnli",
+  { name: "Ghackets mit Hörnli", kosten: "ca. 2.20 €", notiz: "dazu Blattsalat; mit Linsen günstiger", 
     zutaten: [["Hackfleisch", "braune Linsen"], ["Hörnli"], ["Karotten"], ["Zwiebeln"]] },
-  { name: "Couscous mit Kichererbsen und Ofengemüse",
+  { name: "Couscous mit Kichererbsen und Ofengemüse", kosten: "ca. 1.50 €", notiz: "kalt gut als Mittagessen", 
     zutaten: [["Kichererbsen (Dose)"], ["Couscous"], ["Zucchini"], ["Paprika / Peperoni"], ["Zwiebeln"]] },
-  { name: "Polenta mit Linsen-Bolognese",
+  { name: "Polenta mit Linsen-Bolognese", kosten: "ca. 1.20 €", notiz: "gut zum Vorkochen", 
     zutaten: [["braune Linsen"], ["Polenta"], ["Passata / Dosentomaten"], ["Karotten"], ["Sellerie"], ["Zwiebeln"]] },
-  { name: "Pouletschenkel aus dem Ofen",
+  { name: "Pouletschenkel aus dem Ofen", kosten: "ca. 2.20 €", notiz: "alles auf einem Blech", 
     zutaten: [["Pouletschenkel"], ["Kartoffeln"], ["Karotten"], ["Zwiebeln"]] },
 ];
+
+// ---------------------------------------------------------------
+// 4. EIGENE UND GELÖSCHTE REZEPTE
+// Neue Rezepte, die du in der App anlegst, werden im Browser gespeichert.
+// Von den festen Rezepten oben merken wir uns nur die Namen der gelöschten,
+// denn die Datei daten.js selbst kann die App nicht verändern.
+// ---------------------------------------------------------------
+const eigeneRezepteSpeicher = "essensplaner-eigene-rezepte";
+const geloeschteRezepteSpeicher = "essensplaner-geloeschte-rezepte";
+
+// Eine Hilfsfunktion für beide: lädt eine Liste oder gibt eine leere zurück.
+function ladeListe(speicher) {
+  const gespeichert = localStorage.getItem(speicher);
+  if (gespeichert === null) return [];
+  return JSON.parse(gespeichert);
+}
+
+function speichereListe(speicher, liste) {
+  localStorage.setItem(speicher, JSON.stringify(liste));
+}
+
+let eigeneRezepte = ladeListe(eigeneRezepteSpeicher);
+let geloeschteRezepte = ladeListe(geloeschteRezepteSpeicher);
+
+// Alle Rezepte, die gerade gelten: feste plus eigene, ohne die gelöschten.
+function alleRezepte() {
+  return [...rezepte, ...eigeneRezepte].filter((r) => !geloeschteRezepte.includes(r.name));
+}
